@@ -1,0 +1,398 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexus Digital | Tecnologia que transforma</title>
+
+<style>
+:root {
+  --bg: #080d18;
+  --panel: #111b2e;
+  --blue: #48a9ff;
+  --light: #eaf4ff;
+  --muted: #9aabc0;
+  --border: #263b57;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--light);
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 8%;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  color: var(--blue);
+}
+
+nav a {
+  color: var(--light);
+  text-decoration: none;
+  margin-left: 22px;
+}
+
+button, .btn {
+  border: none;
+  cursor: pointer;
+  padding: 13px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  background: var(--blue);
+  color: #06101c;
+  text-decoration: none;
+}
+
+.hero {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 6vw, 65px);
+  margin-bottom: 20px;
+}
+
+.hero span {
+  color: var(--blue);
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 18px;
+  margin-bottom: 30px;
+}
+
+section {
+  padding: 65px 8%;
+}
+
+h2 {
+  text-align: center;
+  color: var(--blue);
+  margin-bottom: 35px;
+  font-size: 30px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card, .panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 25px;
+}
+
+.card h3 {
+  color: var(--blue);
+  margin-bottom: 15px;
+}
+
+.card p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.contact {
+  max-width: 600px;
+  margin: auto;
+}
+
+input, select, textarea {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin: 12px 0;
+  background: #080f1c;
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.admin {
+  display: none;
+  padding: 40px 8%;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.number {
+  color: var(--blue);
+  font-size: 28px;
+  font-weight: bold;
+  margin-top: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+th, td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 30px;
+  border-top: 1px solid var(--border);
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media(max-width:600px) {
+  header {
+    flex-direction: column;
+    gap: 18px;
+  }
+  nav a {
+    margin: 8px;
+  }
+  section {
+    padding: 45px 6%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">NEXUS DIGITAL</div>
+  <nav>
+    <a href="#inicio">Início</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#contato">Contato</a>
+    <a href="#admin" onclick="mostrarLogin()">Admin</a>
+  </nav>
+</header>
+
+<main id="publico">
+
+<section class="hero" id="inicio">
+  <h1>Tecnologia que <span>transforma</span> negócios.</h1>
+  <p>Desenvolvimento, inteligência artificial e soluções digitais.</p>
+  <a class="btn" href="#servicos">Conhecer serviços</a>
+</section>
+
+<section id="servicos">
+  <h2>Nossas soluções</h2>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Desenvolvimento Web</h3>
+      <p>Sites modernos e profissionais para empresas.</p>
+    </div>
+
+    <div class="card">
+      <h3>Inteligência Artificial</h3>
+      <p>Automatizações e soluções inteligentes.</p>
+    </div>
+
+    <div class="card">
+      <h3>Marketing Digital</h3>
+      <p>Conteúdo e presença digital para negócios.</p>
+    </div>
+
+    <div class="card">
+      <h3>Sistemas e CRM</h3>
+      <p>Organização de clientes e processos.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <h2>Solicite um orçamento</h2>
+
+  <form class="contact" id="formCliente">
+    <input id="nome" placeholder="Seu nome" required>
+    <input id="telefone" placeholder="Seu telefone" required>
+
+    <select id="servico" required>
+      <option value="">Escolha um serviço</option>
+      <option>Desenvolvimento Web</option>
+      <option>Inteligência Artificial</option>
+      <option>Marketing Digital</option>
+      <option>Sistemas e CRM</option>
+    </select>
+
+    <textarea id="mensagem" placeholder="Conte o que sua empresa precisa"></textarea>
+
+    <button type="submit">Enviar solicitação</button>
+  </form>
+  <p id="resultado" style="text-align:center;margin-top:15px"></p>
+</section>
+
+</main>
+
+<section id="login" class="hidden">
+  <div class="contact panel">
+    <h2>Área administrativa</h2>
+    <form id="formLogin">
+      <input type="email" id="emailAdmin" placeholder="Email administrativo" required>
+      <input type="password" id="senhaAdmin" placeholder="Senha" required>
+      <button type="submit">Entrar</button>
+    </form>
+    <button onclick="fecharLogin()" style="margin-top:15px;background:#263b57;color:white">Voltar</button>
+    <p id="erroLogin" style="margin-top:15px;color:#ff7777"></p>
+  </div>
+</section>
+
+<section id="painel" class="admin">
+  <h2>Painel administrativo</h2>
+  <p>Bem-vindo à gestão da Nexus Digital.</p>
+
+  <div class="admin-grid">
+    <div class="panel">
+      Clientes cadastrados
+      <div class="number" id="totalClientes">0</div>
+    </div>
+
+    <div class="panel">
+      Projetos
+      <div class="number">0</div>
+    </div>
+
+    <div class="panel">
+      Receita registrada
+      <div class="number">R$ 0</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Solicitações de clientes</h3>
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Telefone</th>
+            <th>Serviço</th>
+          </tr>
+        </thead>
+        <tbody id="listaClientes"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <button onclick="sair()" style="margin-top:25px">Sair do painel</button>
+</section>
+
+<footer>
+  © 2026 Nexus Digital. Tecnologia que transforma negócios.
+</footer>
+
+<script>
+const CHAVE = "nexus_clientes_demo";
+
+function obterClientes() {
+  return JSON.parse(localStorage.getItem(CHAVE) || "[]");
+}
+
+function salvarClientes(clientes) {
+  localStorage.setItem(CHAVE, JSON.stringify(clientes));
+}
+
+document.getElementById("formCliente").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const clientes = obterClientes();
+
+  clientes.push({
+    nome: document.getElementById("nome").value,
+    telefone: document.getElementById("telefone").value,
+    servico: document.getElementById("servico").value,
+    mensagem: document.getElementById("mensagem").value
+  });
+
+  salvarClientes(clientes);
+
+  document.getElementById("resultado").textContent =
+    "Solicitação registrada neste protótipo!";
+
+  this.reset();
+});
+
+function mostrarLogin() {
+  document.getElementById("publico").classList.add("hidden");
+  document.getElementById("login").classList.remove("hidden");
+  document.getElementById("painel").style.display = "none";
+}
+
+function fecharLogin() {
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("publico").classList.remove("hidden");
+}
+
+document.getElementById("formLogin").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  document.getElementById("erroLogin").textContent =
+    "Login demonstrativo não configurado. A autenticação segura será implementada no servidor na próxima etapa.";
+});
+
+function carregarPainel() {
+  const clientes = obterClientes();
+
+  document.getElementById("totalClientes").textContent = clientes.length;
+
+  document.getElementById("listaClientes").innerHTML = "";
+
+  clientes.forEach(c => {
+    const tr = document.createElement("tr");
+
+    [c.nome, c.telefone, c.servico].forEach(valor => {
+      const td = document.createElement("td");
+      td.textContent = valor;
+      tr.appendChild(td);
+    });
+
+    document.getElementById("listaClientes").appendChild(tr);
+  });
+}
+
+function sair() {
+  document.getElementById("painel").style.display = "none";
+  document.getElementById("publico").classList.remove("hidden");
+}
+
+</script>
+
+</body>
+</html>
